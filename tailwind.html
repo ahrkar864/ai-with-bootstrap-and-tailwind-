@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tailwind Navbar + Sidebar</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100">
+
+    <!-- Navbar -->
+    <header class="bg-gray-800 text-white flex items-center justify-between px-4 py-3">
+        <div class="flex items-center">
+            <!-- Sidebar Toggle Button (mobile) -->
+            <button id="sidebarToggle" class="md:hidden mr-2">
+                ☰
+            </button>
+            <span class="font-bold text-lg">MySite</span>
+        </div>
+        <nav class="hidden md:flex space-x-4">
+            <a href="#" class="hover:text-gray-300">Home</a>
+            <a href="#" class="hover:text-gray-300">Features</a>
+            <a href="#" class="hover:text-gray-300">Pricing</a>
+            <a href="#" class="hover:text-gray-300">Contact</a>
+        </nav>
+    </header>
+
+    <div class="flex">
+        <!-- Sidebar -->
+        <aside id="sidebar"
+            class="bg-gray-200 w-64 min-h-screen p-4 fixed left-0 top-0 transform -translate-x-full md:translate-x-0 transition-transform duration-300 z-20">
+            <h2 class="font-bold text-xl mb-4">Menu</h2>
+            <ul class="space-y-2">
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Dashboard</a></li>
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Orders</a></li>
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Products</a></li>
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Customers</a></li>
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Reports</a></li>
+                <li><a href="#" class="block p-2 rounded hover:bg-gray-300">Settings</a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 ml-0 md:ml-64 p-5">
+            <div class="bg-white h-96 mb-5"></div>
+
+            <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div class="bg-gray-400 h-48"></div>
+                <div class="bg-gray-400 h-48"></div>
+                <div class="bg-gray-400 h-48"></div>
+                <div class="bg-gray-400 h-48"></div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-300 py-5 text-center text-gray-500 mt-5">
+        &copy; Copyright 2020
+    </footer>
+
+    <!-- Sidebar toggle script -->
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('sidebarToggle');
+
+        toggleBtn.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+    </script>
+
+</body>
+
+</html>
